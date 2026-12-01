@@ -166,6 +166,8 @@
     padding:5px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
   }
   .live-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+  /* .shot-cap span (0,1,1) mengalahkan .live-badge (0,1,0) — paksa warna hijau */
+  .shot-cap .live-badge{color:var(--green-ink)}
   .hero-note{font-size:13.5px;color:var(--muted);margin-top:14px;text-align:center}
   @media (max-width:880px){
     .hero{padding:22px 0 14px}
@@ -185,7 +187,7 @@
   .strip{border-block:1px solid var(--line);background:var(--bg-soft);margin-top:44px}
   .strip-label{
     margin:0;padding:20px 0 0;text-align:center;
-    font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);
   }
   .strip-in{
     display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
@@ -199,8 +201,8 @@
   }
   .strip-in span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
   @media (max-width:640px){
-    .strip-label{text-align:left;padding:18px 0 0}
-    .strip-in{justify-content:flex-start;gap:9px;padding:12px 0 20px}
+    .strip-label{text-align:left;padding:18px 20px 0}
+    .strip-in{justify-content:flex-start;gap:9px;padding:12px 20px 20px}
     .strip-in span{font-size:13.5px;padding:9px 13px}
   }
 
