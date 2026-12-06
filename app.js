@@ -73,3 +73,16 @@ document.querySelectorAll('[data-style]').forEach(function (el) {
   rng.addEventListener("input", hitung);
   hitung();
 })();
+
+// Polish v2 (2026-12-06): marquee (duplikasi chip untuk loop mulus)
+(function(){
+  var strip = document.querySelector('.strip-in');
+  if (strip) {
+    var kids = Array.prototype.slice.call(strip.children);
+    kids.forEach(function (c) {
+      var d = c.cloneNode(true);
+      d.setAttribute('aria-hidden', 'true');
+      strip.appendChild(d);
+    });
+  }
+})();
