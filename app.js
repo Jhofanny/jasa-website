@@ -3,11 +3,11 @@
   // Favicon SVG (data URI) — head stays byte-identical for SEO.
   var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
     + "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"
-    + "<stop offset='0' stop-color='#c4b5fd'/><stop offset='.55' stop-color='#f0abfc'/>"
-    + "<stop offset='1' stop-color='#d8b4fe'/></linearGradient></defs>"
+    + "<stop offset='0' stop-color='#2563EB'/><stop offset='.55' stop-color='#2563EB'/>"
+    + "<stop offset='1' stop-color='#7C6CF0'/></linearGradient></defs>"
     + "<rect width='64' height='64' rx='16' fill='url(#g)'/>"
     + "<text x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='900' "
-    + "text-anchor='middle' fill='#1b0a2b'>J</text></svg>";
+    + "text-anchor='middle' fill='#FFFFFF'>J</text></svg>";
   var icon = document.querySelector('link[rel="icon"]') || document.createElement('link');
   icon.rel = 'icon'; icon.type = 'image/svg+xml';
   icon.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
