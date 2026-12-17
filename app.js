@@ -57,7 +57,7 @@
     var final = dt.textContent;
     var m = final.match(/^(\d+)(.*)$/);
     if (!m || reduced) { dt.textContent = final; return; }
-    var target = parseInt(m[1], 10), suffix = m[2], t0 = null, dur = 950;
+    var target = parseInt(m[1], 10), suffix = m[2], t0 = null, dur = 1500;
     function frame(t) {
       if (!t0) t0 = t;
       var p = Math.min((t - t0) / dur, 1);

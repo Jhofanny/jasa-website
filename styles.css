@@ -404,3 +404,59 @@ html.js .work.in .stockbar i{transform:scaleX(1)}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 @media (max-width:560px){.badge{font-size:.8rem;padding:6px 12px}}
+
+/* ---------- Perbaikan HP 2026-12-17 malam ----------
+   Temuan audit visual HP menyeluruh: badge membungkus 2 baris (titik hijau
+   melayang), nav overflow di 320-360px, footer menempel CTA (padding
+   footer tertimpa .wrap), animasi terlalu halus tidak terasa di HP. */
+.badge{width:fit-content;max-width:100%;white-space:nowrap}
+.badge .dot-live{flex:0 0 8px}
+.badge-txt{min-width:0}
+footer.wrap{padding:56px 24px 48px}
+/* Animasi diperkuat supaya terasa di HP asli, tetap tenang */
+html.js .reveal{transform:translateY(36px) scale(.985);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+html.js .hero-main .reveal.in:nth-child(1){transition-delay:.08s}
+html.js .hero-main .reveal.in:nth-child(2){transition-delay:.24s}
+html.js .hero-main .reveal.in:nth-child(3){transition-delay:.42s}
+html.js .hero-main .reveal.in:nth-child(4){transition-delay:.6s}
+html.js .hero-main .reveal.in:nth-child(5){transition-delay:.76s}
+html.js .showcase.reveal{transform:translateY(48px) scale(.97)}
+html.js .showcase.reveal.in{transition-delay:.45s}
+@keyframes floaty{from{transform:translateY(4px) rotate(.4deg)}to{transform:translateY(-13px) rotate(-.6deg)}}
+@keyframes floaty2{from{transform:translateY(-3px) rotate(-.4deg)}to{transform:translateY(11px) rotate(.5deg)}}
+.fc-top{animation-duration:3.4s}
+.fc-bottom{animation-duration:4s}
+@keyframes browser-float{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.showcase.anim-on .browser{animation:browser-float 4.6s ease-in-out infinite alternate}
+@keyframes wa-ring{0%{box-shadow:0 14px 30px -10px rgba(34,193,94,.75),0 0 0 0 rgba(34,193,94,.45)}70%{box-shadow:0 14px 30px -10px rgba(34,193,94,.75),0 0 0 16px rgba(34,193,94,0)}100%{box-shadow:0 14px 30px -10px rgba(34,193,94,.75),0 0 0 0 rgba(34,193,94,0)}}
+.wa-float.show{animation:wa-in .45s var(--ease),wa-ring 2.6s ease-out .5s infinite}
+@media (prefers-reduced-motion:reduce){
+  html.js .reveal,html.js .showcase.reveal{transform:none}
+  .showcase.anim-on .browser,.wa-float.show{animation:none}
+}
+@media (max-width:560px){
+  .badge{font-size:.82rem;padding:7px 13px;gap:8px}
+  .badge-extra{display:none}
+  .nav-in{gap:10px;height:62px}
+  .logo{font-size:1rem;gap:8px}
+  .logo .mark{width:30px;height:30px;border-radius:9px}
+  .nav .btn{padding:8px 13px;font-size:.86rem}
+  footer.wrap{padding:48px 18px 44px}
+  .bigcta .btn{font-size:.92rem}
+}
+@media (max-width:380px){
+  .logo .word .dot{display:none}
+  .nav .btn{padding:8px 11px;font-size:.82rem}
+  .badge{font-size:.78rem;padding:6px 11px}
+  h1{font-size:2.3rem}
+}
+/* Hero bergerak sejak halaman dibuka (keyframe, tidak menunggu JS/scroll) */
+@keyframes hero-in{from{opacity:0;transform:translateY(36px) scale(.985)}to{opacity:1;transform:none}}
+.hero-main .reveal{animation:hero-in .9s var(--ease) both}
+.hero-main .reveal:nth-child(1){animation-delay:.05s}
+.hero-main .reveal:nth-child(2){animation-delay:.22s}
+.hero-main .reveal:nth-child(3){animation-delay:.4s}
+.hero-main .reveal:nth-child(4){animation-delay:.58s}
+.hero-main .reveal:nth-child(5){animation-delay:.74s}
+.showcase.reveal{animation:hero-in 1s var(--ease) .45s both}
+@media (prefers-reduced-motion:reduce){.hero-main .reveal,.showcase.reveal{animation:none}}
