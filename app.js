@@ -7,7 +7,7 @@
     + "<stop offset='1' stop-color='#7C6CF0'/></linearGradient></defs>"
     + "<rect width='64' height='64' rx='16' fill='url(#g)'/>"
     + "<text x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='900' "
-    + "text-anchor='middle' fill='#FFFFFF'>J</text></svg>";
+    + "text-anchor='middle' fill='#FFFFFF'>S</text></svg>";
   var icon = document.querySelector('link[rel="icon"]') || document.createElement('link');
   icon.rel = 'icon'; icon.type = 'image/svg+xml';
   icon.href = 'data:image/svg+xml,' + encodeURIComponent(svg);

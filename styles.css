@@ -285,3 +285,17 @@ footer{padding:52px 24px 44px}
   .forwho{line-height:1.9}
   .forwho span{display:block;margin:0 0 2px}
 }
+
+/* ---------- Poles 2026-12-17: ringkas, lega, hierarki tegas ---------- */
+.hero{padding:88px 0 64px}
+h1{font-size:clamp(2.6rem,5.4vw,4.2rem)}
+.lead{font-size:1.18rem;max-width:30rem}
+.section{padding-top:96px}
+.sec-head{margin-bottom:40px}
+h2{margin:14px 0 10px}
+.plan.hot{transform:translateY(-10px)}
+.plan.hot:hover{transform:translateY(-14px)}
+.price{font-size:2.9rem}
+.work,.plan,.steps li,.extra{border-radius:18px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:3px}
+@media (max-width:980px){.plan.hot{transform:none}.hero{padding-top:56px}.section{padding-top:68px}}
