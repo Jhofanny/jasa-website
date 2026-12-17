@@ -460,3 +460,110 @@ html.js .showcase.reveal.in{transition-delay:.45s}
 .hero-main .reveal:nth-child(5){animation-delay:.74s}
 .showcase.reveal{animation:hero-in 1s var(--ease) .45s both}
 @media (prefers-reduced-motion:reduce){.hero-main .reveal,.showcase.reveal{animation:none}}
+
+/* ---------- Poles lanjutan 2026-12-17 malam ----------
+   Owner puas, minta dipoles lagi. Dampak tanpa ramai: progres scroll,
+   pemisah kawung antar-section, bayangan berlapis, mockup lebih hidup,
+   langkah terhubung garis, nav aktif, kontras teks kecil dinaikkan. */
+:root{--faint:#5F6D84}
+::selection{background:#F3DFC8}
+html{scrollbar-color:#C6D4EA #F6F8FC}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#F6F8FC}
+::-webkit-scrollbar-thumb{background:#C6D4EA;border-radius:8px;border:3px solid #F6F8FC}
+::-webkit-scrollbar-thumb:hover{background:#9FB8DE}
+
+/* Garis progres membaca di paling atas */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--sogan),var(--accent),var(--violet))}
+
+/* Pemisah section: titik kawung sogan di tengah garis halus */
+.section{position:relative}
+.section::before{content:"";position:absolute;top:26px;left:50%;width:9px;height:9px;border-radius:50%;
+  transform:translateX(-50%);background:var(--sogan);opacity:.55;
+  box-shadow:-26px 0 0 -2px rgba(154,91,46,.4),26px 0 0 -2px rgba(154,91,46,.4),
+             -52px 0 0 -3px rgba(37,99,235,.35),52px 0 0 -3px rgba(37,99,235,.35)}
+.hero + .section::before{display:none}
+
+/* Bayangan berlapis lebih halus + garis aksen atas kartu */
+.work,.plan,.steps li,.extra,.stats>div,.faq details{
+  box-shadow:0 1px 2px rgba(14,22,38,.04),0 4px 10px -4px rgba(14,22,38,.07),0 18px 36px -20px rgba(14,22,38,.16)}
+.work,.plan{position:relative;overflow:hidden}
+.work::before,.plan::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--sogan),var(--accent));opacity:0;transition:opacity .25s var(--ease)}
+.work:hover::before,.plan:hover::before,.plan.hot::before{opacity:1}
+.plan.hot{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,
+  linear-gradient(150deg,var(--sogan),var(--accent) 55%,var(--violet)) border-box;border:2px solid transparent}
+.plan.hot::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-18deg);animation:plan-shine 5.5s ease-in-out infinite}
+@keyframes plan-shine{0%,72%{left:-70%}92%,100%{left:135%}}
+.plan .price{font-variant-numeric:tabular-nums}
+.plan li::before{transition:transform .2s var(--ease),background .2s}
+.plan:hover li::before{background:#DCE9FD;transform:scale(1.12)}
+
+/* Mockup toko lebih hidup */
+.scr-promo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;
+  background:linear-gradient(92deg,var(--sogan-soft),#FDF6EC);border:1px dashed rgba(154,91,46,.4);
+  border-radius:11px;padding:8px 13px;font-size:.82rem;color:var(--sogan)}
+.scr-promo b{color:#7C471F;white-space:nowrap}
+.thumb{box-shadow:inset 0 -14px 22px -14px rgba(14,22,38,.28)}
+.prod:hover .thumb{transform:scale(1.04)}
+.thumb{transition:transform .25s var(--ease)}
+.add{transition:background .2s,color .2s,transform .2s var(--ease)}
+.prod:hover .add{background:var(--accent);color:#fff;transform:scale(1.06)}
+.cbtn{box-shadow:0 8px 16px -8px rgba(37,99,235,.8)}
+.browser{box-shadow:0 2px 4px rgba(14,22,38,.05),0 14px 28px -14px rgba(14,22,38,.18),0 36px 64px -28px rgba(37,99,235,.35)}
+
+/* Statistik + cocok-untuk jadi pill */
+.stats>div{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.stats>div:hover{transform:translateY(-3px)}
+.forwho{line-height:2.1}
+.forwho span{display:inline-block;margin:0 6px 4px 0}
+
+/* Langkah terhubung garis putus-putus (desktop) */
+@media (min-width:981px){
+  .steps{position:relative}
+  .steps::before{content:"";position:absolute;top:46px;left:12%;right:12%;border-top:2px dashed rgba(154,91,46,.35)}
+  .steps li{position:relative}
+}
+
+/* Nav aktif saat section terlihat */
+.nav nav a.active{color:var(--ink)}
+.nav nav a.active::after{transform:scaleX(1)}
+
+/* FAQ terbuka: latar hangat sangat halus */
+.faq details[open]{background:linear-gradient(180deg,#FFFBF5,#fff)}
+.faq summary:hover{color:var(--accent-dark)}
+
+/* CTA besar: tombol putih berkilau halus saat hover */
+.btn-white{position:relative;overflow:hidden}
+.btn-white::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(37,99,235,.14),transparent);transform:skewX(-18deg);transition:left .55s var(--ease)}
+.btn-white:hover::after{left:135%}
+
+/* WA melayang: aman dari notch, label muncul di desktop */
+.wa-float{bottom:calc(20px + env(safe-area-inset-bottom));right:calc(20px + env(safe-area-inset-right))}
+@media (min-width:981px){
+  .wa-float{width:auto;height:56px;border-radius:999px;padding:0 22px 0 18px;gap:9px;display:flex}
+  .wa-float::after{content:"Chat WhatsApp";font-weight:800;font-size:.95rem}
+  .wa-float:hover{transform:translateY(-2px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .plan.hot::after{display:none}
+  .btn-white::after{transition:none}
+}
+@media (max-width:560px){
+  .section::before{top:16px}
+  .scr-promo{font-size:.76rem;padding:7px 10px}
+  .wa-float{width:56px;height:56px}
+}
+/* Koreksi poles: badge paket unggulan tidak boleh terpotong */
+.plan{overflow:visible}
+.plan::before{display:none}
+.plan.hot::before{display:block;height:auto;background:var(--accent);opacity:1}
+.plan.hot::after{inset:0;left:0;width:auto;border-radius:18px;transform:none;
+  background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 68%);
+  background-size:260% 100%;background-position:130% 0;animation:plan-shine2 5.5s ease-in-out infinite}
+@keyframes plan-shine2{0%,70%{background-position:130% 0}94%,100%{background-position:-130% 0}}
+@media (prefers-reduced-motion:reduce){.plan.hot::after{display:none}}
