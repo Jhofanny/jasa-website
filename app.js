@@ -1,5 +1,6 @@
 // Reveal on scroll, sticky-nav shadow, floating WhatsApp, favicon. No external requests.
 (function () {
+  document.documentElement.classList.add('js');
   // Favicon SVG (data URI) — head stays byte-identical for SEO.
   var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
     + "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"
@@ -43,4 +44,70 @@
     document.querySelectorAll('.bigcta, footer').forEach(function (e) { endIo.observe(e); });
   }
   onScroll();
+})();
+
+// Animasi Srawungin: count-up statistik, FAQ halus, jeda float di luar layar.
+// CSS + IntersectionObserver + WAAPI murni, tanpa library (0 KB dependensi).
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Count-up angka statistik saat terlihat; teks akhir persis seperti semula.
+  var dts = document.querySelectorAll('.stats dt');
+  function countUp(dt) {
+    var final = dt.textContent;
+    var m = final.match(/^(\d+)(.*)$/);
+    if (!m || reduced) { dt.textContent = final; return; }
+    var target = parseInt(m[1], 10), suffix = m[2], t0 = null, dur = 950;
+    function frame(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      dt.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(frame); else dt.textContent = final;
+    }
+    requestAnimationFrame(frame);
+  }
+  if ('IntersectionObserver' in window && dts.length) {
+    var done = false;
+    var sio = new IntersectionObserver(function (entries) {
+      if (!done && entries.some(function (e) { return e.isIntersecting; })) {
+        done = true; dts.forEach(countUp); sio.disconnect();
+      }
+    }, { threshold: 0.35 });
+    sio.observe(document.querySelector('.stats'));
+  }
+
+  // Mockup melayang hanya saat terlihat (hemat baterai HP).
+  var showcase = document.querySelector('.showcase');
+  if (showcase && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { showcase.classList.toggle('anim-on', e.isIntersecting); });
+    }, { threshold: 0.05 }).observe(showcase);
+  } else if (showcase) { showcase.classList.add('anim-on'); }
+
+  // FAQ buka/tutup halus pakai WAAPI; tanpa JS tetap <details> biasa.
+  document.querySelectorAll('.faq details').forEach(function (d) {
+    var summary = d.querySelector('summary');
+    var body = d.querySelector('p');
+    if (!summary || !body || reduced || !body.animate) return;
+    summary.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      if (d.open) {
+        var h = body.offsetHeight;
+        body.style.overflow = 'hidden';
+        body.animate(
+          [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: 240, easing: 'cubic-bezier(.22,1,.36,1)' }
+        ).onfinish = function () { d.open = false; body.style.overflow = ''; };
+      } else {
+        d.open = true;
+        var h2 = body.offsetHeight;
+        body.style.overflow = 'hidden';
+        body.animate(
+          [{ height: '0px', opacity: 0 }, { height: h2 + 'px', opacity: 1 }],
+          { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' }
+        ).onfinish = function () { body.style.overflow = ''; };
+      }
+    });
+  });
 })();

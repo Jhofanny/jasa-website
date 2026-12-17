@@ -299,3 +299,108 @@ h2{margin:14px 0 10px}
 .work,.plan,.steps li,.extra{border-radius:18px}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:3px}
 @media (max-width:980px){.plan.hot{transform:none}.hero{padding-top:56px}.section{padding-top:68px}}
+
+/* ---------- Animasi + identitas Srawungin 2026-12-17 ----------
+   Pilihan library hasil riset GitHub: CSS + IntersectionObserver + WAAPI
+   murni (0 KB dependensi). GSAP ~28-46KB lisensi custom, anime.js MIT
+   ~13-19KB, AOS MIT ~20KB maintenance rendah, Motion One MIT ~2-3KB —
+   semua berlebihan untuk kebutuhan ini; CSP script-src 'self' juga
+   memblokir CDN. Identitas: motif kawung (lingkaran tumpang tindih khas
+   batik Jawa) digambar SVG sendiri + aksen sogan hangat. */
+:root{--sogan:#9A5B2E;--sogan-soft:#F7EDE3;--ease:cubic-bezier(.22,1,.36,1)}
+
+/* Reveal hanya disembunyikan bila JS jalan: konten tidak pernah hilang */
+.reveal{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+html.js .reveal.in{opacity:1;transform:none}
+/* Stagger hero: badge -> judul -> lead -> CTA -> catatan -> mockup */
+html.js .hero-main .reveal.in:nth-child(1){transition-delay:.05s}
+html.js .hero-main .reveal.in:nth-child(2){transition-delay:.14s}
+html.js .hero-main .reveal.in:nth-child(3){transition-delay:.24s}
+html.js .hero-main .reveal.in:nth-child(4){transition-delay:.34s}
+html.js .hero-main .reveal.in:nth-child(5){transition-delay:.44s}
+html.js .showcase.reveal.in{transition-delay:.3s}
+html.js .stats.reveal.in{transition-delay:.15s}
+/* Stagger kartu per baris */
+html.js .works .work.reveal.in:nth-child(2),html.js .plans .plan.reveal.in:nth-child(2),
+html.js .steps li.reveal.in:nth-child(2),html.js .extras .extra.reveal.in:nth-child(2){transition-delay:.1s}
+html.js .works .work.reveal.in:nth-child(3),html.js .plans .plan.reveal.in:nth-child(3),
+html.js .steps li.reveal.in:nth-child(3),html.js .extras .extra.reveal.in:nth-child(3){transition-delay:.2s}
+html.js .steps li.reveal.in:nth-child(4),html.js .extras .extra.reveal.in:nth-child(4){transition-delay:.3s}
+.extras .extra{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.extra:hover,.steps li:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.steps li{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+
+/* Motif kawung halus di hero + CTA besar (SVG sendiri, bukan stok) */
+.mesh::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%232563EB' stroke-opacity='.07' stroke-width='1.4'%3E%3Ccircle cx='36' cy='18' r='17'/%3E%3Ccircle cx='36' cy='54' r='17'/%3E%3Ccircle cx='18' cy='36' r='17'/%3E%3Ccircle cx='54' cy='36' r='17'/%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='2.2' fill='%239A5B2E' fill-opacity='.16'/%3E%3C/svg%3E");
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 0%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(70% 60% at 50% 0%,#000 30%,transparent 78%)}
+.bigcta::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='.13' stroke-width='1.4'%3E%3Ccircle cx='36' cy='18' r='17'/%3E%3Ccircle cx='36' cy='54' r='17'/%3E%3Ccircle cx='18' cy='36' r='17'/%3E%3Ccircle cx='54' cy='36' r='17'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(80% 90% at 50% 50%,transparent 35%,#000 100%);
+  mask-image:radial-gradient(80% 90% at 50% 50%,transparent 35%,#000 100%)}
+
+/* Aksen sogan: garis eyebrow, titik logo, nomor langkah ganjil, tag */
+.eyebrow .rule{background:linear-gradient(90deg,var(--sogan),var(--accent))}
+.logo .mark{position:relative;transition:transform .25s var(--ease)}
+.logo:hover .mark{transform:rotate(-6deg) scale(1.05)}
+.logo .mark::after{content:"";position:absolute;right:5px;bottom:5px;width:5px;height:5px;border-radius:50%;background:#F5C98A}
+.steps li:nth-child(odd) .step-no{background:linear-gradient(135deg,var(--sogan),#C07A3E);box-shadow:0 8px 16px -8px rgba(154,91,46,.75)}
+.plan .tag{color:var(--sogan)}
+.stats dt::after{background:linear-gradient(90deg,var(--sogan),var(--accent))}
+
+/* Gerakan hidup yang tenang */
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@keyframes floaty2{from{transform:translateY(0)}to{transform:translateY(6px)}}
+.fc-top{animation:floaty 5.2s ease-in-out infinite alternate}
+.fc-bottom{animation:floaty2 6s ease-in-out infinite alternate}
+.showcase:not(.anim-on) .float-card{animation-play-state:paused}
+@keyframes pulse-dot{0%{box-shadow:0 0 0 0 rgba(21,150,92,.35)}70%{box-shadow:0 0 0 7px rgba(21,150,92,0)}100%{box-shadow:0 0 0 0 rgba(21,150,92,0)}}
+.dot-live{animation:pulse-dot 2.4s ease-out infinite}
+.grad{background-size:200% 100%;animation:grad-slide 7s ease-in-out infinite alternate}
+@keyframes grad-slide{from{background-position:0% 50%}to{background-position:100% 50%}}
+.mesh{animation:mesh-drift 18s ease-in-out infinite alternate}
+@keyframes mesh-drift{from{transform:translateY(0) scale(1)}to{transform:translateY(-14px) scale(1.03)}}
+.bigcta{background-size:160% 160%;animation:cta-slide 14s ease-in-out infinite alternate}
+@keyframes cta-slide{from{background-position:0% 40%}to{background-position:100% 60%}}
+
+/* Panel karya hidup saat masuk layar: batang grafik & stok tumbuh */
+.chart i{transform-origin:bottom}
+html.js .work .chart i{transform:scaleY(0);transition:transform .8s var(--ease)}
+html.js .work.in .chart i{transform:scaleY(1)}
+html.js .work.in .chart i:nth-child(2){transition-delay:.07s}
+html.js .work.in .chart i:nth-child(3){transition-delay:.14s}
+html.js .work.in .chart i:nth-child(4){transition-delay:.21s}
+html.js .work.in .chart i:nth-child(5){transition-delay:.28s}
+html.js .work.in .chart i:nth-child(6){transition-delay:.35s}
+html.js .work.in .chart i:nth-child(7){transition-delay:.42s}
+.stockbar i{transform-origin:left}
+html.js .work .stockbar i{transform:scaleX(0);transition:transform .9s var(--ease) .15s}
+html.js .work.in .stockbar i{transform:scaleX(1)}
+
+/* Hover & sentuh berkarakter */
+.btn{transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s}
+.btn:active{transform:translateY(0) scale(.98)}
+.more span{display:inline-block;transition:transform .2s var(--ease)}
+.more:hover span{transform:translateX(4px)}
+.nav nav a{position:relative;padding:4px 0}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;border-radius:2px;
+  background:linear-gradient(90deg,var(--sogan),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav nav a:hover::after{transform:scaleX(1)}
+.wa-float.show{animation:wa-in .45s var(--ease)}
+@keyframes wa-in{from{transform:translateY(14px) scale(.85)}to{transform:none}}
+.faq details{transition:border-color .25s,box-shadow .25s}
+.faq details[open]{border-color:#C6D4EA}
+.faq summary::after{transition:transform .3s var(--ease)}
+
+/* Hormati pengguna yang tidak mau gerakan */
+@media (prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  .fc-top,.fc-bottom,.dot-live,.grad,.mesh,.bigcta,.wa-float.show{animation:none}
+  html.js .work .chart i,html.js .work .stockbar i{transform:none;transition:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+@media (max-width:560px){.badge{font-size:.8rem;padding:6px 12px}}
