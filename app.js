@@ -21,9 +21,9 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 14% 0px' });
     els.forEach(function (e) { io.observe(e); });
-    setTimeout(showAll, 3000); // safety: never leave content hidden
+    setTimeout(showAll, 1600); // safety: never leave content hidden
   } else { showAll(); }
 
   var wa = document.getElementById('waFloat');

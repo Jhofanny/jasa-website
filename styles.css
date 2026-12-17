@@ -567,3 +567,50 @@ html{scrollbar-color:#C6D4EA #F6F8FC}
   background-size:260% 100%;background-position:130% 0;animation:plan-shine2 5.5s ease-in-out infinite}
 @keyframes plan-shine2{0%,70%{background-position:130% 0}94%,100%{background-position:-130% 0}}
 @media (prefers-reduced-motion:reduce){.plan.hot::after{display:none}}
+
+/* ---------- Cek ulang owner 2026-12-17 23:50 ----------
+   Temuan sendiri: reveal kartu ketiga pudar/terlambat, tablet 768 kartu
+   rata kiri menyisakan ruang kosong, urutan harga mobile tidak logis,
+   baseline harga, orphan hero, label statistik, harga addon, garis
+   langkah, eyebrow CTA, label srawung-bareng mobile. */
+.nowrap{white-space:nowrap}
+h1,h2{text-wrap:balance}
+html.js .reveal{transform:translateY(24px) scale(.99);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+html.js .works .work.reveal.in:nth-child(2),html.js .plans .plan.reveal.in:nth-child(2),
+html.js .steps li.reveal.in:nth-child(2),html.js .extras .extra.reveal.in:nth-child(2){transition-delay:.05s}
+html.js .works .work.reveal.in:nth-child(3),html.js .plans .plan.reveal.in:nth-child(3),
+html.js .steps li.reveal.in:nth-child(3),html.js .extras .extra.reveal.in:nth-child(3){transition-delay:.1s}
+html.js .steps li.reveal.in:nth-child(4),html.js .extras .extra.reveal.in:nth-child(4){transition-delay:.15s}
+html.js .work .chart i{transition-duration:.55s}
+html.js .work .stockbar i{transition-duration:.6s;transition-delay:.05s}
+.work-txt{display:flex;flex-direction:column;flex:1}
+.work .more{margin-top:auto}
+.panel{min-height:202px}
+.stats dd{min-height:2.9em}
+.plan .desc{min-height:3.1em}
+.plan .meta{min-height:2.8em}
+.price{display:flex;align-items:baseline;gap:.14em;line-height:1}
+.price small{transform:translateY(-.12em)}
+.price span{margin-left:-.08em}
+.extra{display:flex;flex-direction:column}
+.extra b{margin-top:auto}
+.bigcta .eyebrow::after{content:"";width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--sogan))}
+@media (min-width:981px){
+  .steps::before{left:12.5%;right:12.5%;z-index:0}
+  .steps li{z-index:1}
+}
+@media (max-width:980px){
+  .works,.plans{max-width:640px;margin-inline:auto}
+  .plan.hot{order:0}
+  .also{max-width:640px;margin-inline:auto}
+}
+@media (max-width:560px){
+  .forwho{line-height:1.75}
+  .forwho span{display:block;margin:0 0 4px}
+  .stats dd{min-height:0}
+  .plan .desc,.plan .meta{min-height:0}
+  .checkout{align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html.js .reveal{transform:none;transition:none}
+}
