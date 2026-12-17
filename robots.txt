@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jhofany.my.id/sitemap.xml
+Sitemap: https://srawungin.my.id/sitemap.xml
