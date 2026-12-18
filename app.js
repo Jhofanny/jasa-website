@@ -85,6 +85,14 @@
     }, { threshold: 0.05 }).observe(showcase);
   } else if (showcase) { showcase.classList.add('anim-on'); }
 
+  // Jeda ambient mesh/gradien hero saat hero di luar layar.
+  var hero = document.querySelector('.hero');
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { document.body.classList.toggle('hero-off', !e.isIntersecting); });
+    }, { threshold: 0 }).observe(hero);
+  }
+
   // FAQ buka/tutup halus pakai WAAPI; tanpa JS tetap <details> biasa.
   document.querySelectorAll('.faq details').forEach(function (d) {
     var summary = d.querySelector('summary');

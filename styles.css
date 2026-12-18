@@ -614,3 +614,23 @@ html.js .work .stockbar i{transition-duration:.6s;transition-delay:.05s}
 @media (prefers-reduced-motion:reduce){
   html.js .reveal{transform:none;transition:none}
 }
+
+/* ---------- Ambient desktop diperkuat 2026-12-18 ----------
+   Temuan: di PC gerakan cuma 6-11px, terasa diam. Float-card diperbesar
+   16-18px siklus bolak-balik 7,2-8 detik, mesh hero bergeser diagonal
+   26px + scale, mockup browser 13px. Fase dibedakan (delay negatif)
+   supaya tidak memuncak bersamaan. Tetap tenang/elegan. */
+@keyframes floaty{from{transform:translateY(8px) rotate(.5deg)}to{transform:translateY(-10px) rotate(-.7deg)}}
+@keyframes floaty2{from{transform:translateY(-7px) rotate(-.5deg)}to{transform:translateY(9px) rotate(.6deg)}}
+.fc-top{animation-duration:3.6s;animation-delay:-1.2s}
+.fc-bottom{animation-duration:4s;animation-delay:-2.6s}
+@keyframes browser-float{from{transform:translateY(2px)}to{transform:translateY(-11px)}}
+.showcase.anim-on .browser{animation-duration:3.8s;animation-delay:-.8s}
+@keyframes mesh-drift{from{transform:translate(0,0) scale(1.02)}to{transform:translate(-26px,-20px) scale(1.07)}}
+.mesh{animation-duration:7s;animation-delay:-2s;will-change:transform}
+.grad{animation-duration:5.5s}
+/* Jeda ambient hero saat hero di luar layar (kelas dari app.js) */
+body.hero-off .mesh,body.hero-off .grad{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .fc-top,.fc-bottom,.dot-live,.grad,.mesh,.bigcta,.showcase.anim-on .browser{animation:none}
+}
